@@ -95,7 +95,7 @@ export default function ContactForm({ defaultService = "", defaultEngagement = "
   };
 
   const inputClass =
-    "mt-1.5 w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-muted/70 transition-colors focus:border-magenta focus:outline-none focus:ring-2 focus:ring-magenta/15";
+    "mt-1.5 w-full rounded-[3px] border border-line bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-muted/70 transition-colors focus:border-magenta focus:outline-none focus:ring-2 focus:ring-magenta/15";
   const labelClass = "block text-xs font-semibold tracking-wide text-navy uppercase";
   const errorClass = "mt-1.5 text-xs font-medium text-red-600";
 
@@ -103,7 +103,7 @@ export default function ContactForm({ defaultService = "", defaultEngagement = "
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-[3px] border border-line bg-white p-6 shadow-sm sm:p-8"
       aria-label="International project enquiry form"
     >
       <div className="grid gap-5 sm:grid-cols-2">
@@ -330,14 +330,14 @@ export default function ContactForm({ defaultService = "", defaultEngagement = "
         <label htmlFor="projectBrief" className={labelClass}>
           Optional Project Brief Attachment (PDF, DOCX, TXT)
         </label>
-        <div className="mt-1.5 flex items-center gap-3 rounded-lg border border-dashed border-line bg-offwhite/70 px-4 py-3">
+        <div className="mt-1.5 flex items-center gap-3 rounded-[3px] border border-dashed border-line bg-offwhite/70 px-4 py-3">
           <Paperclip className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
           <input
             id="projectBrief"
             type="file"
             accept=".pdf,.doc,.docx,.txt"
             onChange={(e) => setAttachment(e.target.files?.[0] || null)}
-            className="w-full text-xs text-charcoal file:mr-3 file:rounded-md file:border-0 file:bg-navy file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-magenta"
+            className="w-full text-xs text-charcoal file:mr-3 file:rounded-[3px] file:border-0 file:bg-navy file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-magenta"
           />
         </div>
         {attachment && (

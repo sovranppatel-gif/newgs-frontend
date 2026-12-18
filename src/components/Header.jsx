@@ -17,9 +17,40 @@ export default function Header() {
   const [megaMenuPath, setMegaMenuPath] = useState(null);
   const [mobileMenuPath, setMobileMenuPath] = useState(null);
   const headerRef = useRef(null);
+  const openedByClickRef = useRef(false);
+  const hoverOpenedAtRef = useRef(0);
 
   const megaMenuOpen = megaMenuPath === pathname;
   const mobileMenuOpen = mobileMenuPath === pathname;
+
+  const closeMegaMenu = () => {
+    openedByClickRef.current = false;
+    setMegaMenuPath(null);
+  };
+
+  const openMegaMenuByHover = () => {
+    if (megaMenuPath !== pathname) {
+      hoverOpenedAtRef.current = Date.now();
+      openedByClickRef.current = false;
+      setMegaMenuPath(pathname);
+    }
+  };
+
+  const toggleMegaMenuByClick = () => {
+    if (megaMenuPath !== pathname) {
+      openedByClickRef.current = true;
+      setMegaMenuPath(pathname);
+      return;
+    }
+
+    // If hover just opened the menu right before the pointer click, keep it pinned open.
+    if (!openedByClickRef.current && Date.now() - hoverOpenedAtRef.current < 450) {
+      openedByClickRef.current = true;
+      return;
+    }
+
+    closeMegaMenu();
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -33,12 +64,14 @@ export default function Header() {
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
+        openedByClickRef.current = false;
         setMegaMenuPath(null);
         setMobileMenuPath(null);
       }
     };
     const onClickOutside = (event) => {
       if (headerRef.current && !headerRef.current.contains(event.target)) {
+        openedByClickRef.current = false;
         setMegaMenuPath(null);
       }
     };
@@ -64,7 +97,11 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      onMouseLeave={() => setMegaMenuPath(null)}
+      onMouseLeave={() => {
+        if (!openedByClickRef.current) {
+          setMegaMenuPath(null);
+        }
+      }}
       className={`sticky top-0 z-50 w-full transition-all duration-200 ${
         isScrolled
           ? "border-b border-line bg-white/98 shadow-sm backdrop-blur-sm"
@@ -90,11 +127,9 @@ export default function Header() {
         <DesktopNavigation
           pathname={pathname}
           megaMenuOpen={megaMenuOpen}
-          onToggleMegaMenu={() =>
-            setMegaMenuPath((prev) => (prev === pathname ? null : pathname))
-          }
-          onOpenMegaMenu={() => setMegaMenuPath(pathname)}
-          onCloseMegaMenu={() => setMegaMenuPath(null)}
+          onToggleMegaMenu={toggleMegaMenuByClick}
+          onOpenMegaMenu={openMegaMenuByHover}
+          onCloseMegaMenu={closeMegaMenu}
         />
 
         <div className="flex items-center gap-3">
@@ -126,7 +161,7 @@ export default function Header() {
 
       <ServicesMegaMenu
         isOpen={megaMenuOpen}
-        onClose={() => setMegaMenuPath(null)}
+        onClose={closeMegaMenu}
         pathname={pathname}
       />
 

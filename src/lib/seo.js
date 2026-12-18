@@ -8,6 +8,11 @@ export function buildPageMetadata({
 }) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = `${siteConfig.siteUrl}${normalizedPath === "/" ? "" : normalizedPath}`;
+  const hasBrandSuffix = /grow skills tech/i.test(title);
+  const socialTitle =
+    normalizedPath === "/" || hasBrandSuffix
+      ? title
+      : `${title} | ${siteConfig.shortName}`;
 
   return {
     title,
@@ -18,7 +23,7 @@ export function buildPageMetadata({
     openGraph: {
       type,
       siteName: siteConfig.companyName,
-      title,
+      title: socialTitle,
       description,
       url: canonicalUrl,
       images: [
@@ -32,7 +37,7 @@ export function buildPageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: ["/favicon.png"],
     },

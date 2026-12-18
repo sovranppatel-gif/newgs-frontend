@@ -22,7 +22,7 @@ export default function TrustStrip() {
             {trustStripTechnologies.map((tech) => (
               <div
                 key={tech.name}
-                className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2 text-xs font-semibold text-navy shadow-2xs sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-[3px] border border-line bg-white px-3.5 py-2 text-xs font-semibold text-navy shadow-2xs sm:text-sm"
               >
                 <span
                   className="h-2 w-2 rounded-full bg-navy/40"

@@ -30,7 +30,7 @@ export default function AboutPage() {
       <section className="border-t border-line bg-offwhite py-16 sm:py-20">
         <Container>
           <div className="grid gap-8 lg:grid-cols-2">
-            <div className="rounded-2xl border border-line bg-white p-7">
+            <div className="rounded-[3px] border border-line bg-white p-7">
               <div className="flex items-center gap-2.5">
                 <Globe2 className="h-5 w-5 text-magenta" aria-hidden="true" />
                 <h2 className="text-xl font-bold text-navy">
@@ -45,7 +45,7 @@ export default function AboutPage() {
                 {siteConfig.targetMarkets.map((market) => (
                   <span
                     key={market}
-                    className="rounded-lg border border-line bg-offwhite px-3 py-1.5 text-xs font-semibold text-navy"
+                    className="rounded-[2px] border border-line bg-offwhite px-3 py-1.5 text-xs font-semibold text-navy"
                   >
                     {market}
                   </span>
@@ -53,7 +53,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-line bg-white p-7">
+            <div className="rounded-[3px] border border-line bg-white p-7">
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="h-5 w-5 text-magenta" aria-hidden="true" />
                 <h2 className="text-xl font-bold text-navy">
@@ -88,7 +88,7 @@ export default function AboutPage() {
       {/* Engineering Careers Anchor for Footer Link */}
       <section id="careers" className="border-t border-line bg-offwhite py-16 sm:py-20">
         <Container>
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-line bg-white p-8 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-6 rounded-[3px] border border-line bg-white p-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className="text-xs font-bold tracking-[0.14em] text-magenta uppercase">
                 Careers &amp; Collaboration

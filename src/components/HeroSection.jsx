@@ -85,7 +85,7 @@ export default function HeroSection() {
           >
             <div className="relative mx-auto max-w-xl lg:max-w-none">
               {/* Primary SaaS Product Workspace Window */}
-              <div className="rounded-2xl border border-navy-border bg-navy-elevated p-4 shadow-2xl sm:p-5">
+              <div className="rounded-[4px] border border-navy-border bg-navy-elevated p-4 shadow-2xl sm:p-5">
                 {/* Window Header */}
                 <div className="flex items-center justify-between border-b border-navy-border pb-3.5">
                   <div className="flex items-center gap-2">
@@ -96,7 +96,7 @@ export default function HeroSection() {
                       Product Engineering Workspace
                     </span>
                   </div>
-                  <span className="rounded-md border border-navy-border bg-navy px-2.5 py-1 text-[11px] font-medium text-white/70">
+                  <span className="rounded-[2px] border border-navy-border bg-navy px-2.5 py-1 text-[11px] font-medium text-white/70">
                     Concept Showcase
                   </span>
                 </div>
@@ -104,24 +104,24 @@ export default function HeroSection() {
                 {/* Main Interface Body */}
                 <div className="mt-4 grid gap-3 sm:grid-cols-12">
                   {/* Left Sidebar Mock */}
-                  <div className="rounded-xl border border-navy-border bg-navy/80 p-3 sm:col-span-4">
+                  <div className="rounded-[3px] border border-navy-border bg-navy/80 p-3 sm:col-span-4">
                     <p className="text-[10px] font-bold tracking-wider text-white/50 uppercase">
                       Modules
                     </p>
                     <ul className="mt-2.5 space-y-2 text-xs">
-                      <li className="flex items-center gap-2 rounded-lg bg-magenta/20 px-2.5 py-1.5 font-semibold text-white">
+                      <li className="flex items-center gap-2 rounded-[3px] bg-magenta/20 px-2.5 py-1.5 font-semibold text-white">
                         <Layers className="h-3.5 w-3.5 text-magenta-accent" aria-hidden="true" />
                         Core Platform
                       </li>
-                      <li className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-white/70">
+                      <li className="flex items-center gap-2 rounded-[3px] px-2.5 py-1.5 text-white/70">
                         <Bot className="h-3.5 w-3.5 text-white/60" aria-hidden="true" />
                         AI Workflows
                       </li>
-                      <li className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-white/70">
+                      <li className="flex items-center gap-2 rounded-[3px] px-2.5 py-1.5 text-white/70">
                         <Database className="h-3.5 w-3.5 text-white/60" aria-hidden="true" />
                         Data Layer
                       </li>
-                      <li className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-white/70">
+                      <li className="flex items-center gap-2 rounded-[3px] px-2.5 py-1.5 text-white/70">
                         <GitBranch className="h-3.5 w-3.5 text-white/60" aria-hidden="true" />
                         CI/CD Release
                       </li>
@@ -131,7 +131,7 @@ export default function HeroSection() {
                   {/* Right Dashboard Mock */}
                   <div className="space-y-3 sm:col-span-8">
                     {/* Code / API Architecture Snippet */}
-                    <div className="rounded-xl border border-navy-border bg-navy/90 p-3.5">
+                    <div className="rounded-[3px] border border-navy-border bg-navy/90 p-3.5">
                       <div className="flex items-center justify-between text-[11px] text-white/60">
                         <span className="inline-flex items-center gap-1.5 font-medium text-white/85">
                           <Terminal className="h-3.5 w-3.5 text-magenta-accent" aria-hidden="true" />
@@ -150,7 +150,7 @@ export default function HeroSection() {
 
                     {/* Two Mini Architectural Cards */}
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="rounded-xl border border-navy-border bg-navy/80 p-3">
+                      <div className="rounded-[3px] border border-navy-border bg-navy/80 p-3">
                         <div className="flex items-center justify-between">
                           <span className="text-[11px] font-medium text-white/65">
                             AI Automation
@@ -161,7 +161,7 @@ export default function HeroSection() {
                           Structured LLM + WhatsApp Routing
                         </p>
                       </div>
-                      <div className="rounded-xl border border-navy-border bg-navy/80 p-3">
+                      <div className="rounded-[3px] border border-navy-border bg-navy/80 p-3">
                         <div className="flex items-center justify-between">
                           <span className="text-[11px] font-medium text-white/65">
                             Deployment
@@ -177,7 +177,7 @@ export default function HeroSection() {
                 </div>
 
                 {/* Bottom Status Bar */}
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy-border bg-navy/70 px-3.5 py-2.5 text-xs">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-navy-border bg-navy/70 px-3.5 py-2.5 text-xs">
                   <div className="flex items-center gap-2 text-white/80">
                     <Code2 className="h-4 w-4 text-magenta-accent" aria-hidden="true" />
                     <span>Next.js • React • Node.js • Python • PostgreSQL</span>
@@ -189,13 +189,13 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              {/* Floating Secondary Cards (Desktop / Tablet Subtle Composition) */}
+              {/* Secondary Highlight Cards (Clean non-overlapping row beneath workspace) */}
               <motion.div
-                animate={{ y: [0, -5, 0] }}
+                animate={{ y: [0, -3, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="mt-4 grid grid-cols-2 gap-3 sm:mt-0 sm:block"
+                className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"
               >
-                <div className="rounded-xl border border-navy-border bg-navy-elevated/95 p-3 shadow-lg sm:absolute sm:-bottom-5 sm:-left-5 sm:w-56">
+                <div className="rounded-[3px] border border-navy-border bg-navy-elevated/95 p-3.5 shadow-lg">
                   <p className="text-[10px] font-bold tracking-wider text-magenta-accent uppercase">
                     Business Systems
                   </p>
@@ -204,7 +204,7 @@ export default function HeroSection() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-navy-border bg-navy-elevated/95 p-3 shadow-lg sm:absolute sm:-top-5 sm:-right-4 sm:w-52">
+                <div className="rounded-[3px] border border-navy-border bg-navy-elevated/95 p-3.5 shadow-lg">
                   <p className="text-[10px] font-bold tracking-wider text-white/60 uppercase">
                     Global Delivery
                   </p>

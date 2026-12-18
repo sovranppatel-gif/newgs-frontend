@@ -57,14 +57,14 @@ export default function ServicesMegaMenu({ isOpen, onClose, pathname }) {
                   key={service.id}
                   href={href}
                   onClick={onClose}
-                  className={`group rounded-xl border p-4 transition-all ${
+                  className={`group rounded-[3px] border p-4 transition-all ${
                     isActive
                       ? "border-magenta/40 bg-magenta/[0.04]"
                       : "border-line bg-offwhite/60 hover:border-navy/25 hover:bg-white hover:shadow-sm"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy text-white transition-colors group-hover:bg-magenta">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] bg-navy text-white transition-colors group-hover:bg-magenta">
                       <IconResolver name={service.iconName} className="h-4 w-4" />
                     </span>
                     <span className="font-heading text-sm font-bold text-navy group-hover:text-magenta">

@@ -14,7 +14,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <Link
               href="/"
-              className="inline-flex rounded-xl bg-white px-3.5 py-2 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta-accent"
+              className="inline-flex rounded-[3px] bg-white px-3.5 py-2 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta-accent"
               aria-label={siteConfig.companyName}
             >
               <Image
@@ -41,7 +41,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-navy-border bg-navy-elevated px-3 py-1.5 text-xs font-medium text-white/85 transition-colors hover:border-magenta-accent hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-[3px] border border-navy-border bg-navy-elevated px-3 py-1.5 text-xs font-medium text-white/85 transition-colors hover:border-magenta-accent hover:text-white"
                 >
                   {social.name}
                   <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />

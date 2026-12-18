@@ -17,6 +17,7 @@ import ProjectGrid from "@/components/ProjectGrid";
 import CaseStudyCard from "@/components/CaseStudyCard";
 import WhyChooseSection from "@/components/WhyChooseSection";
 import ProcessTimeline from "@/components/ProcessTimeline";
+import OurTeamSection from "@/components/OurTeamSection";
 import TechnologyGroup from "@/components/TechnologyGroup";
 import EngagementCard from "@/components/EngagementCard";
 import CompanyIntroSection from "@/components/CompanyIntroSection";
@@ -147,19 +148,17 @@ export default function HomePage() {
       <WhyChooseSection />
 
       {/* SECTION 8: OUR DEVELOPMENT PROCESS */}
-      <section className="relative overflow-hidden bg-navy py-20 text-white sm:py-24">
-        <div className="bg-engineering-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <Container className="relative">
+      <section className="border-b border-line bg-offwhite py-20 sm:py-24">
+        <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
               eyebrow="Delivery Process"
               title="From Idea to Production. Built with Clarity."
               description="A disciplined six-stage engineering workflow designed to minimize risk and keep international stakeholders aligned."
-              theme="dark"
             />
             <Link
               href="/our-process"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-magenta-accent transition-colors hover:text-white"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-magenta transition-colors hover:text-magenta-accent"
             >
               Detailed Process
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -172,8 +171,11 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* SECTION 9: TECHNOLOGY STACK */}
-      <section className="bg-white py-20 sm:py-24">
+      {/* SECTION 9: OUR TEAM */}
+      <OurTeamSection />
+
+      {/* SECTION 10: TECHNOLOGY STACK */}
+      <section className="border-b border-line bg-offwhite py-20 sm:py-24">
         <Container>
           <SectionHeading
             eyebrow="Technology Stack"
@@ -187,8 +189,8 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* SECTION 10: ENGAGEMENT MODELS */}
-      <section className="border-y border-line bg-offwhite py-20 sm:py-24">
+      {/* SECTION 11: ENGAGEMENT MODELS */}
+      <section className="border-b border-line bg-white py-20 sm:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
@@ -213,14 +215,14 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* SECTION 11: COMPANY INTRODUCTION */}
-      <CompanyIntroSection />
+      {/* SECTION 12: COMPANY INTRODUCTION */}
+      <CompanyIntroSection bgClass="bg-offwhite" />
 
-      {/* SECTION 12: TESTIMONIALS */}
-      <TestimonialsSection />
+      {/* SECTION 13: TESTIMONIALS */}
+      <TestimonialsSection bgClass="bg-white" />
 
-      {/* SECTION 13: FAQ */}
-      <section className="bg-white py-20 sm:py-24">
+      {/* SECTION 14: FAQ */}
+      <section className="bg-offwhite py-20 sm:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">

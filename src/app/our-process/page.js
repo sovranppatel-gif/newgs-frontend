@@ -22,7 +22,7 @@ export default function OurProcessPage() {
         breadcrumbs={[{ label: "Our Process" }]}
       />
 
-      <section className="bg-navy py-16 text-white sm:py-20 border-t border-navy-border">
+      <section className="border-t border-line bg-offwhite py-16 sm:py-20">
         <Container>
           <ProcessTimeline />
         </Container>

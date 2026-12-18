@@ -16,7 +16,7 @@ export default function SecondaryButton({
       : "border border-navy/20 bg-white text-navy hover:border-navy/40 hover:bg-offwhite focus-visible:outline-navy";
 
   const baseClasses =
-    "inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2";
+    "inline-flex items-center justify-center gap-2 rounded-[4px] px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2";
 
   if (href) {
     return (

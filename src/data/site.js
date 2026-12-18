@@ -69,6 +69,7 @@ export const siteConfig = {
     { label: "Services", href: "/services", hasMegaMenu: true },
     { label: "Industries", href: "/industries" },
     { label: "Our Work", href: "/portfolio" },
+    { label: "Our Team", href: "/#our-team" },
     { label: "About Us", href: "/about" },
     { label: "Insights", href: "/insights" },
     { label: "Contact", href: "/contact" },

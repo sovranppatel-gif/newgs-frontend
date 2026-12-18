@@ -29,10 +29,10 @@ export default function TechnologyGroup() {
               aria-controls={`tech-panel-${category.id}`}
               id={`tech-tab-${category.id}`}
               onClick={() => setActiveTab(category.id)}
-              className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition-all ${
+              className={`rounded-[3px] border px-4 py-2 text-sm font-semibold transition-all ${
                 isActive
-                  ? "bg-navy text-white shadow-sm"
-                  : "bg-offwhite text-charcoal hover:bg-line/70 hover:text-navy"
+                  ? "border-navy bg-navy text-white shadow-sm"
+                  : "border-line bg-white text-charcoal hover:border-navy/30 hover:text-navy"
               }`}
             >
               {category.label}
@@ -62,11 +62,11 @@ export default function TechnologyGroup() {
           {currentCategory.items.map((tech) => (
             <div
               key={tech.name}
-              className="rounded-2xl border border-line bg-white p-6 transition-all hover:border-navy/25 hover:shadow-sm"
+              className="rounded-[3px] border border-line bg-white p-6 transition-all hover:border-navy/25 hover:shadow-sm"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-lg font-bold text-navy">{tech.name}</h3>
-                <span className="rounded-md bg-offwhite px-2.5 py-1 text-[11px] font-semibold text-magenta">
+                <span className="rounded-[2px] border border-magenta/20 bg-magenta/[0.06] px-2.5 py-1 text-[11px] font-semibold text-magenta">
                   {tech.role}
                 </span>
               </div>

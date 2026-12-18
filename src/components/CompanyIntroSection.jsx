@@ -33,9 +33,9 @@ const pillars = [
   },
 ];
 
-export default function CompanyIntroSection() {
+export default function CompanyIntroSection({ bgClass = "bg-white" }) {
   return (
-    <section className="bg-white py-20 sm:py-24">
+    <section className={`${bgClass} py-20 sm:py-24`}>
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
@@ -45,7 +45,7 @@ export default function CompanyIntroSection() {
               description="Grow Skills Tech Pvt. Ltd. is an India-based software development and AI solutions company partnering with businesses across global markets."
             />
 
-            <div className="mt-6 rounded-2xl border border-line bg-offwhite p-6">
+            <div className="mt-6 rounded-[3px] border border-line bg-white p-6">
               <div className="flex items-center gap-2.5 text-sm font-bold text-navy">
                 <Globe2 className="h-5 w-5 text-magenta" aria-hidden="true" />
                 <span>Global Collaboration from India</span>
@@ -58,7 +58,7 @@ export default function CompanyIntroSection() {
                 {siteConfig.targetMarkets.map((market) => (
                   <span
                     key={market}
-                    className="rounded-md border border-line bg-white px-2.5 py-1 text-xs font-semibold text-charcoal"
+                    className="rounded-[2px] border border-line bg-offwhite px-2.5 py-1 text-xs font-semibold text-charcoal"
                   >
                     {market}
                   </span>
@@ -81,7 +81,7 @@ export default function CompanyIntroSection() {
             {pillars.map((pillar) => (
               <div
                 key={pillar.title}
-                className="rounded-2xl border border-line bg-offwhite/60 p-5 transition-colors hover:border-navy/20 hover:bg-white"
+                className="rounded-[3px] border border-line bg-white p-5 transition-colors hover:border-navy/25"
               >
                 <div className="flex items-center gap-2">
                   <CheckCircle2
@@ -98,7 +98,7 @@ export default function CompanyIntroSection() {
               </div>
             ))}
 
-            <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-navy/15 bg-navy p-5 text-white">
+            <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 rounded-[3px] border border-navy/15 bg-navy p-5 text-white">
               <div className="flex items-center gap-3">
                 <Shield className="h-5 w-5 shrink-0 text-magenta-accent" aria-hidden="true" />
                 <p className="text-sm font-medium text-white/90">

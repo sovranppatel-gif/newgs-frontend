@@ -4,14 +4,19 @@ import { useState } from "react";
 import { ownershipCategories } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
+function matchesCategory(project, category) {
+  if (!project.published) return false;
+  if (category === "All") return true;
+  if (category === "Selected Work") return Boolean(project.featured);
+  return project.ownershipType === category;
+}
+
 export default function ProjectGrid({ items = [], showFilters = true }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const visibleProjects = items.filter((project) => {
-    if (!project.published) return false;
-    if (selectedCategory === "All") return true;
-    return project.ownershipType === selectedCategory;
-  });
+  const visibleProjects = items.filter((project) =>
+    matchesCategory(project, selectedCategory)
+  );
 
   return (
     <div>
@@ -23,10 +28,9 @@ export default function ProjectGrid({ items = [], showFilters = true }) {
         >
           {ownershipCategories.map((category) => {
             const active = selectedCategory === category;
-            const count =
-              category === "All"
-                ? items.filter((p) => p.published).length
-                : items.filter((p) => p.published && p.ownershipType === category).length;
+            const count = items.filter((project) =>
+              matchesCategory(project, category)
+            ).length;
 
             return (
               <button
@@ -35,7 +39,7 @@ export default function ProjectGrid({ items = [], showFilters = true }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category)}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`inline-flex items-center gap-2 rounded-[3px] border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   active
                     ? "border-navy bg-navy text-white"
                     : "border-line bg-white text-charcoal hover:border-navy/30 hover:bg-offwhite"
@@ -43,7 +47,7 @@ export default function ProjectGrid({ items = [], showFilters = true }) {
               >
                 <span>{category}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[11px] ${
+                  className={`rounded-[2px] px-1.5 py-0.5 text-[11px] ${
                     active ? "bg-white/20 text-white" : "bg-offwhite text-muted"
                   }`}
                 >
@@ -62,7 +66,7 @@ export default function ProjectGrid({ items = [], showFilters = true }) {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-line bg-offwhite p-10 text-center">
+        <div className="rounded-[3px] border border-dashed border-line bg-offwhite p-10 text-center">
           <p className="font-heading text-base font-bold text-navy">
             No published entries currently listed under &ldquo;{selectedCategory}&rdquo;
           </p>

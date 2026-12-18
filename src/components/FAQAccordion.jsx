@@ -12,7 +12,7 @@ export default function FAQAccordion({ items = [] }) {
   };
 
   return (
-    <div className="divide-y divide-line rounded-2xl border border-line bg-white">
+    <div className="divide-y divide-line rounded-[3px] border border-line bg-white">
       {items.map((item) => {
         const isOpen = openId === item.id;
         const buttonId = `faq-button-${item.id}`;

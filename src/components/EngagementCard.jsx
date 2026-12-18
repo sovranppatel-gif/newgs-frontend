@@ -4,7 +4,7 @@ import SecondaryButton from "./SecondaryButton";
 
 export default function EngagementCard({ model }) {
   return (
-    <article className="flex h-full flex-col justify-between rounded-2xl border border-line bg-white p-6 transition-all duration-200 hover:border-navy/25 hover:shadow-md sm:p-7">
+    <article className="flex h-full flex-col justify-between rounded-[3px] border border-line bg-white p-6 transition-all duration-200 hover:border-navy/25 hover:shadow-md sm:p-7">
       <div>
         <Badge variant="magenta">{model.badge}</Badge>
 

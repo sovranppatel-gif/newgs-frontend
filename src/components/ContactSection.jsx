@@ -20,9 +20,9 @@ export default function ContactSection({ defaultService = "", defaultEngagement 
             <div className="mt-8 space-y-4">
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-navy/25"
+                className="flex items-start gap-3.5 rounded-[3px] border border-line bg-white p-4 transition-colors hover:border-navy/25"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] bg-navy text-white">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
@@ -37,9 +37,9 @@ export default function ContactSection({ defaultService = "", defaultEngagement 
 
               <a
                 href={siteConfig.contact.phoneHref}
-                className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-navy/25"
+                className="flex items-start gap-3.5 rounded-[3px] border border-line bg-white p-4 transition-colors hover:border-navy/25"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] bg-navy text-white">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
@@ -52,8 +52,8 @@ export default function ContactSection({ defaultService = "", defaultEngagement 
                 </div>
               </a>
 
-              <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-offwhite text-magenta">
+              <div className="flex items-start gap-3.5 rounded-[3px] border border-line bg-white p-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] bg-offwhite text-magenta">
                   <Globe2 className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
@@ -67,8 +67,8 @@ export default function ContactSection({ defaultService = "", defaultEngagement 
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-offwhite text-magenta">
+              <div className="flex items-start gap-3.5 rounded-[3px] border border-line bg-white p-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] bg-offwhite text-magenta">
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>

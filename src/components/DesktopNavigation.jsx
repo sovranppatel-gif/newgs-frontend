@@ -17,7 +17,7 @@ export default function DesktopNavigation({
   };
 
   return (
-    <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+    <nav aria-label="Main navigation" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
       {siteConfig.navigation.map((item) => {
         const active = isRouteActive(item.href);
 
@@ -33,7 +33,7 @@ export default function DesktopNavigation({
                 aria-expanded={megaMenuOpen}
                 aria-controls="services-mega-menu"
                 onClick={onToggleMegaMenu}
-                className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] px-2.5 py-2 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta xl:px-3 xl:text-sm ${
                   active || megaMenuOpen
                     ? "text-magenta font-semibold"
                     : "text-charcoal hover:bg-offwhite hover:text-navy"
@@ -56,8 +56,9 @@ export default function DesktopNavigation({
             key={item.href}
             href={item.href}
             onMouseEnter={onCloseMegaMenu}
+            onClick={onCloseMegaMenu}
             aria-current={active ? "page" : undefined}
-            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta ${
+            className={`whitespace-nowrap rounded-[3px] px-2.5 py-2 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta xl:px-3 xl:text-sm ${
               active
                 ? "text-magenta font-semibold bg-magenta/[0.05]"
                 : "text-charcoal hover:bg-offwhite hover:text-navy"

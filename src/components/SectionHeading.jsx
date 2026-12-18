@@ -4,6 +4,7 @@ export default function SectionHeading({
   description,
   align = "left",
   theme = "light",
+  headingId,
   className = "",
 }) {
   const isCenter = align === "center";
@@ -17,14 +18,21 @@ export default function SectionHeading({
     >
       {eyebrow && (
         <p
-          className={`mb-3 text-xs font-bold tracking-[0.16em] uppercase ${
+          className={`mb-3 inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] uppercase ${
             isDark ? "text-magenta-accent" : "text-magenta"
           }`}
         >
-          {eyebrow}
+          <span
+            className={`inline-block h-px w-6 ${
+              isDark ? "bg-magenta-accent" : "bg-magenta"
+            }`}
+            aria-hidden="true"
+          />
+          <span>{eyebrow}</span>
         </p>
       )}
       <h2
+        id={headingId}
         className={`text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15] ${
           isDark ? "text-white" : "text-navy"
         }`}

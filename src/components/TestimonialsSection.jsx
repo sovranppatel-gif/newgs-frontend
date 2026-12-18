@@ -4,11 +4,11 @@ import Container from "./Container";
 import SectionHeading from "./SectionHeading";
 import TestimonialCard from "./TestimonialCard";
 
-export default function TestimonialsSection() {
+export default function TestimonialsSection({ bgClass = "bg-white" }) {
   const hasVerifiedTestimonials = Array.isArray(testimonials) && testimonials.length > 0;
 
   return (
-    <section className="border-y border-line bg-offwhite py-20 sm:py-24">
+    <section className={`border-y border-line ${bgClass} py-20 sm:py-24`}>
       <Container>
         <SectionHeading
           eyebrow="Client Feedback"
@@ -27,9 +27,9 @@ export default function TestimonialsSection() {
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-2xl border border-line bg-white p-6 sm:p-8">
+          <div className="mt-10 rounded-[3px] border border-line bg-white p-6 sm:p-8">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-magenta/10 text-magenta">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] bg-magenta/10 text-magenta">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -49,7 +49,7 @@ export default function TestimonialsSection() {
               {trustStandards.map((standard) => (
                 <div
                   key={standard.title}
-                  className="rounded-xl border border-line bg-offwhite/70 p-4"
+                  className="rounded-[3px] border border-line bg-offwhite/70 p-4"
                 >
                   <p className="font-heading text-sm font-bold text-navy">
                     {standard.title}

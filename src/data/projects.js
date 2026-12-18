@@ -2,7 +2,6 @@ export const ownershipCategories = [
   "All",
   "In-house Products",
   "Client Projects",
-  "Social Impact / Other Projects",
   "Selected Work",
 ];
 
@@ -12,7 +11,7 @@ export const projects = [
     slug: "billzymall",
     name: "BillzyMall",
     category: "Digital Product / eCommerce / Business Platform",
-    ownershipType: "Selected Work",
+    ownershipType: "In-house Products",
     description:
       "A digital commerce and business platform built to support structured product discovery, online storefront workflows, and digital business operations.",
     fullDescription:
@@ -37,7 +36,7 @@ export const projects = [
     slug: "viklang-sewa-sansthan",
     name: "Viklang Sewa Sansthan",
     category: "Non-Profit / Social Impact Digital Platform",
-    ownershipType: "Social Impact / Other Projects",
+    ownershipType: "Client Projects",
     description:
       "Official digital platform for Viklang Sewa Sansthan in Narsinghpur, Madhya Pradesh — supporting persons with disabilities through education, rehabilitation, healthcare, and social inclusion.",
     fullDescription:
@@ -62,7 +61,7 @@ export const projects = [
     slug: "futureforge",
     name: "FutureForge",
     category: "Digital Platform / Technology Project",
-    ownershipType: "Selected Work",
+    ownershipType: "Client Projects",
     description:
       "A digital technology platform initiative positioned for modern web workflows and scalable digital product delivery.",
     fullDescription:
@@ -86,7 +85,7 @@ export const projects = [
     slug: "maaadagency",
     name: "Maaadagency",
     category: "Agency / CRM / Business Management",
-    ownershipType: "Selected Work",
+    ownershipType: "Client Projects",
     description:
       "A business management and agency CRM concept focused on organizing client workflows, internal coordination, and operational visibility.",
     fullDescription:
@@ -110,7 +109,7 @@ export const projects = [
     slug: "privatenoukri",
     name: "PrivateNoukri",
     category: "Job Portal / Recruitment Platform",
-    ownershipType: "Selected Work",
+    ownershipType: "In-house Products",
     description:
       "A job portal and recruitment platform concept connecting job seekers and private-sector employers through structured listings and discovery.",
     fullDescription:
@@ -134,7 +133,7 @@ export const projects = [
     slug: "sugarflow-erp",
     name: "SugarFlow ERP",
     category: "Enterprise Resource Planning / Industrial Software",
-    ownershipType: "Selected Work",
+    ownershipType: "In-house Products",
     description:
       "An industrial enterprise resource planning software solution designed to structure operational workflows, inventory records, and process visibility.",
     fullDescription:
@@ -157,4 +156,22 @@ export const projects = [
 
 export function getProjectBySlug(slug) {
   return projects.find((project) => project.slug === slug) || null;
+}
+
+export function getRelatedProjects(currentSlug, limit = 3) {
+  const current = getProjectBySlug(currentSlug);
+  const candidates = projects.filter(
+    (project) => project.published && project.slug !== currentSlug
+  );
+
+  if (!current) return candidates.slice(0, limit);
+
+  const sameOwnership = candidates.filter(
+    (project) => project.ownershipType === current.ownershipType
+  );
+  const others = candidates.filter(
+    (project) => project.ownershipType !== current.ownershipType
+  );
+
+  return [...sameOwnership, ...others].slice(0, limit);
 }
