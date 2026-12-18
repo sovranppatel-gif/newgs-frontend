@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, ExternalLink } from "lucide-react";
@@ -7,6 +8,7 @@ import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
 import PrimaryButton from "@/components/PrimaryButton";
 import FinalCTASection from "@/components/FinalCTASection";
+import DetailPageSkeleton from "@/components/DetailPageSkeleton";
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }) {
   });
 }
 
-export default async function CaseStudyDetailPage({ params }) {
+async function CaseStudyDetailContent({ params }) {
   const { slug } = await params;
   const study = getCaseStudyBySlug(slug);
 
@@ -171,5 +173,13 @@ export default async function CaseStudyDetailPage({ params }) {
 
       <FinalCTASection />
     </>
+  );
+}
+
+export default function CaseStudyDetailPage({ params }) {
+  return (
+    <Suspense fallback={<DetailPageSkeleton />}>
+      <CaseStudyDetailContent params={params} />
+    </Suspense>
   );
 }

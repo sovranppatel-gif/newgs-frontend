@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -29,6 +30,7 @@ import ProjectGallery from "@/components/ProjectGallery";
 import ProjectCard from "@/components/ProjectCard";
 import SectionHeading from "@/components/SectionHeading";
 import FinalCTASection from "@/components/FinalCTASection";
+import DetailPageSkeleton from "@/components/DetailPageSkeleton";
 
 export function generateStaticParams() {
   return projects.map((project) => ({
@@ -54,7 +56,7 @@ export async function generateMetadata({ params }) {
   });
 }
 
-export default async function ProjectDetailPage({ params }) {
+async function ProjectDetailContent({ params }) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
@@ -459,5 +461,13 @@ export default async function ProjectDetailPage({ params }) {
 
       <FinalCTASection />
     </>
+  );
+}
+
+export default function ProjectDetailPage({ params }) {
+  return (
+    <Suspense fallback={<DetailPageSkeleton />}>
+      <ProjectDetailContent params={params} />
+    </Suspense>
   );
 }

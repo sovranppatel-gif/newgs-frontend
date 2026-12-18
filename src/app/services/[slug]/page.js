@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Layers } from "lucide-react";
@@ -9,6 +10,7 @@ import PrimaryButton from "@/components/PrimaryButton";
 import SecondaryButton from "@/components/SecondaryButton";
 import StructuredData from "@/components/StructuredData";
 import FinalCTASection from "@/components/FinalCTASection";
+import DetailPageSkeleton from "@/components/DetailPageSkeleton";
 
 export function generateStaticParams() {
   return services.map((service) => ({
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }) {
   });
 }
 
-export default async function ServiceDetailPage({ params }) {
+async function ServiceDetailContent({ params }) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
 
@@ -180,5 +182,13 @@ export default async function ServiceDetailPage({ params }) {
 
       <FinalCTASection />
     </>
+  );
+}
+
+export default function ServiceDetailPage({ params }) {
+  return (
+    <Suspense fallback={<DetailPageSkeleton />}>
+      <ServiceDetailContent params={params} />
+    </Suspense>
   );
 }
