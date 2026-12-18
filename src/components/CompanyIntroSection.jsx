@@ -35,7 +35,7 @@ const pillars = [
 
 export default function CompanyIntroSection({ bgClass = "bg-white" }) {
   return (
-    <section className={`${bgClass} py-20 sm:py-24`}>
+    <section data-nav-section="/about" className={`${bgClass} py-20 sm:py-24`}>
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">

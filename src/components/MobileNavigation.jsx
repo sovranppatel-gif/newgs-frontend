@@ -8,13 +8,33 @@ import { siteConfig } from "@/data/site";
 import { services } from "@/data/services";
 import PrimaryButton from "./PrimaryButton";
 
-export default function MobileNavigation({ isOpen, onClose, pathname }) {
+export default function MobileNavigation({
+  isOpen,
+  onClose,
+  pathname,
+  activeSection,
+  sectionProgress = 0,
+}) {
   const [servicesExpanded, setServicesExpanded] = useState(false);
+  const isHomePage = pathname === "/";
 
   const isRouteActive = (href) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
+
+  const renderMobileProgress = (visible) =>
+    visible ? (
+      <span
+        aria-hidden="true"
+        className="mt-1.5 block h-[2.5px] w-full overflow-hidden rounded-full bg-magenta/15"
+      >
+        <span
+          className="block h-full w-full origin-left bg-gradient-to-r from-magenta to-magenta-accent"
+          style={{ transform: `scaleX(${sectionProgress})` }}
+        />
+      </span>
+    ) : null;
 
   return (
     <AnimatePresence>
@@ -47,7 +67,9 @@ export default function MobileNavigation({ isOpen, onClose, pathname }) {
 
             <nav aria-label="Mobile links" className="flex flex-col divide-y divide-line">
               {siteConfig.navigation.map((item) => {
-                const active = isRouteActive(item.href);
+                const routeActive = isRouteActive(item.href);
+                const scrollActive = isHomePage && activeSection === item.href;
+                const isHighlighted = isHomePage ? scrollActive : routeActive;
 
                 if (item.hasMegaMenu) {
                   return (
@@ -56,12 +78,13 @@ export default function MobileNavigation({ isOpen, onClose, pathname }) {
                         <Link
                           href={item.href}
                           onClick={onClose}
-                          aria-current={active ? "page" : undefined}
-                          className={`py-2.5 text-base font-semibold ${
-                            active ? "text-magenta" : "text-navy"
+                          aria-current={routeActive ? "page" : undefined}
+                          className={`inline-block py-2.5 text-base font-semibold ${
+                            isHighlighted ? "text-magenta" : "text-navy"
                           }`}
                         >
-                          {item.label}
+                          <span>{item.label}</span>
+                          {renderMobileProgress(scrollActive)}
                         </Link>
                         <button
                           type="button"
@@ -106,12 +129,15 @@ export default function MobileNavigation({ isOpen, onClose, pathname }) {
                     key={item.href}
                     href={item.href}
                     onClick={onClose}
-                    aria-current={active ? "page" : undefined}
+                    aria-current={routeActive ? "page" : undefined}
                     className={`py-4 text-base font-semibold transition-colors ${
-                      active ? "text-magenta" : "text-navy hover:text-magenta"
+                      isHighlighted ? "text-magenta" : "text-navy hover:text-magenta"
                     }`}
                   >
-                    {item.label}
+                    <span className="inline-block">
+                      {item.label}
+                      {renderMobileProgress(scrollActive)}
+                    </span>
                   </Link>
                 );
               })}

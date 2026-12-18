@@ -43,7 +43,7 @@ export default function HomePage() {
       <TrustStrip />
 
       {/* SECTION 3: SERVICES */}
-      <section className="bg-white py-20 sm:py-24">
+      <section data-nav-section="/services" className="bg-white py-20 sm:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
@@ -69,7 +69,10 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 4: INDUSTRIES WE SERVE */}
-      <section className="border-y border-line bg-offwhite py-20 sm:py-24">
+      <section
+        data-nav-section="/industries"
+        className="border-y border-line bg-offwhite py-20 sm:py-24"
+      >
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
@@ -95,7 +98,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 5: FEATURED WORK / PORTFOLIO */}
-      <section className="bg-white py-20 sm:py-24">
+      <section data-nav-section="/portfolio" className="bg-white py-20 sm:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
@@ -119,7 +122,10 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 6: CASE STUDIES */}
-      <section className="border-t border-line bg-offwhite py-20 sm:py-24">
+      <section
+        data-nav-section="/portfolio"
+        className="border-t border-line bg-offwhite py-20 sm:py-24"
+      >
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
@@ -148,7 +154,10 @@ export default function HomePage() {
       <WhyChooseSection />
 
       {/* SECTION 8: OUR DEVELOPMENT PROCESS */}
-      <section className="border-b border-line bg-offwhite py-20 sm:py-24">
+      <section
+        data-nav-section="/portfolio"
+        className="border-b border-line bg-offwhite py-20 sm:py-24"
+      >
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
@@ -175,7 +184,10 @@ export default function HomePage() {
       <OurTeamSection />
 
       {/* SECTION 10: TECHNOLOGY STACK */}
-      <section className="border-b border-line bg-offwhite py-20 sm:py-24">
+      <section
+        data-nav-section="/about"
+        className="border-b border-line bg-offwhite py-20 sm:py-24"
+      >
         <Container>
           <SectionHeading
             eyebrow="Technology Stack"
@@ -190,7 +202,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 11: ENGAGEMENT MODELS */}
-      <section className="border-b border-line bg-white py-20 sm:py-24">
+      <section data-nav-section="/about" className="border-b border-line bg-white py-20 sm:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
@@ -222,7 +234,7 @@ export default function HomePage() {
       <TestimonialsSection bgClass="bg-white" />
 
       {/* SECTION 14: FAQ */}
-      <section className="bg-offwhite py-20 sm:py-24">
+      <section data-nav-section="/about" className="bg-offwhite py-20 sm:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">

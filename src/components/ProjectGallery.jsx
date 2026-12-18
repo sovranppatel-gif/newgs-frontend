@@ -97,7 +97,7 @@ export default function ProjectGallery({
                 alt={item.alt}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
               />
               <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md bg-navy/85 px-2 py-1 text-[11px] font-medium text-white opacity-90 transition-opacity group-hover:opacity-100">
                 <Expand className="h-3 w-3" aria-hidden="true" />

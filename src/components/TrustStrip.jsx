@@ -5,6 +5,7 @@ import TechIcon from "./TechIcon";
 export default function TrustStrip() {
   return (
     <section
+      data-nav-section="/"
       aria-label="Technology foundations"
       className="border-b border-line bg-offwhite py-12 sm:py-14"
     >

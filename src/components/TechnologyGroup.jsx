@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { technologyCategories } from "@/data/technologies";
+import TechIcon from "./TechIcon";
 
 export default function TechnologyGroup() {
   const [activeTab, setActiveTab] = useState(technologyCategories[0].id);
@@ -64,9 +65,14 @@ export default function TechnologyGroup() {
               key={tech.name}
               className="rounded-[3px] border border-line bg-white p-6 transition-all hover:border-navy/25 hover:shadow-sm"
             >
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-lg font-bold text-navy">{tech.name}</h3>
-                <span className="rounded-[2px] border border-magenta/20 bg-magenta/[0.06] px-2.5 py-1 text-[11px] font-semibold text-magenta">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] border border-line bg-offwhite">
+                    <TechIcon name={tech.name} className="h-5 w-5" />
+                  </span>
+                  <h3 className="text-lg font-bold text-navy">{tech.name}</h3>
+                </div>
+                <span className="shrink-0 rounded-[2px] border border-magenta/20 bg-magenta/[0.06] px-2.5 py-1 text-[11px] font-semibold text-magenta">
                   {tech.role}
                 </span>
               </div>

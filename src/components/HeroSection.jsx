@@ -20,7 +20,10 @@ import { siteConfig } from "@/data/site";
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-navy text-white">
+    <section
+      data-nav-section="/"
+      className="relative overflow-hidden bg-navy text-white"
+    >
       {/* Subtle architectural grid & selective radial tone */}
       <div className="bg-engineering-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div

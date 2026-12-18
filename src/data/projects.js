@@ -42,7 +42,7 @@ export const projects = [
     fullDescription:
       "Viklang Sewa Sansthan is a social impact organization based in Narsinghpur, Madhya Pradesh, India, dedicated to empowering persons with disabilities (Divyangjan). Its digital presence presents the organization's mission across education, residential support, rehabilitation, healthcare, and social inclusion, making essential information accessible to families, supporters, and community stakeholders.",
     websiteUrl: "https://viklangsewasansthan.org/",
-    thumbnail: null,
+    thumbnail: "/images/portfolio/viklang-sewa-sansthan.jpg",
     gallery: [],
     technologies: null,
     featured: true,
@@ -54,7 +54,7 @@ export const projects = [
       "Responsive web presence tailored for social impact visibility",
     ],
     verificationNote:
-      "Organization purpose and tagline ('Empowering Lives. Creating Possibilities.') verified from viklangsewasansthan.org. Visual screenshot placeholder ready for approved capture.",
+      "Organization purpose, tagline ('Empowering Lives. Creating Possibilities.'), and approved homepage screenshot verified from viklangsewasansthan.org.",
   },
   {
     id: "futureforge",
@@ -91,18 +91,18 @@ export const projects = [
     fullDescription:
       "Maaadagency represents agency and CRM business management software work focused on centralizing client records, service pipelines, and team coordination. Because no verified public URL or screenshot bundle is included in the current repository, external links and stack tags remain intentionally omitted until confirmed.",
     websiteUrl: null,
-    thumbnail: null,
+    thumbnail: "/images/portfolio/maaadagency.png",
     gallery: [],
     technologies: null,
     featured: true,
     published: true,
-    projectStatus: "Internal / Reference Project — Public URL Not Published",
+    projectStatus: "Client Project — Dashboard Preview Added",
     highlights: [
       "Centralized client and agency workflow management focus",
       "Structured operational tracking for service teams",
     ],
     verificationNote:
-      "No external URL invented per project integrity rules; visual preview uses an explicit architectural placeholder.",
+      "Approved dashboard screenshot added; public URL remains intentionally omitted as an internal CRM/agency platform.",
   },
   {
     id: "privatenoukri",
@@ -115,18 +115,18 @@ export const projects = [
     fullDescription:
       "PrivateNoukri is a recruitment and job discovery platform centered on making private-sector job opportunities easier to browse and organize. Verified screenshots, deployment URLs, and specific technology tags are left unset pending official asset confirmation.",
     websiteUrl: null,
-    thumbnail: null,
+    thumbnail: "/images/portfolio/privatenoukri.png",
     gallery: [],
     technologies: null,
     featured: true,
     published: true,
-    projectStatus: "Reference Project — Assets Pending",
+    projectStatus: "In-house Product — Interface Preview Added",
     highlights: [
       "Structured job listing and recruitment discovery flows",
       "Designed for clear candidate and employer navigation",
     ],
     verificationNote:
-      "External URL and unverified metrics intentionally omitted; ready for screenshot and tech-stack population.",
+      "Approved platform interface screenshot added; external deployment URL and unverified tech stack tags remain intentionally omitted.",
   },
   {
     id: "sugarflow-erp",
@@ -139,18 +139,18 @@ export const projects = [
     fullDescription:
       "SugarFlow ERP is an industrial business software solution focused on resource planning, operational record-keeping, and multi-department coordination. In keeping with strict factual standards, client specifics, performance numbers, and unverified screenshots are not fabricated and remain ready for verified asset replacement.",
     websiteUrl: null,
-    thumbnail: null,
+    thumbnail: "/images/portfolio/sugarflow-erp.png",
     gallery: [],
     technologies: null,
     featured: true,
     published: true,
-    projectStatus: "Business Software Solution — Screenshots Pending",
+    projectStatus: "Business Software Solution — Dashboard Preview Added",
     highlights: [
       "Industrial ERP workflow and resource planning structure",
       "Departmental record organization and reporting readiness",
     ],
     verificationNote:
-      "No fabricated client details or performance results; ready for verified application screenshots.",
+      "Approved ERP dashboard screenshot added; no fabricated client details or performance results.",
   },
 ];
 

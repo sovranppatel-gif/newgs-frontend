@@ -5,7 +5,10 @@ import SecondaryButton from "./SecondaryButton";
 
 export default function FinalCTASection({ primaryHref = "/contact#enquiry-form" }) {
   return (
-    <section className="relative overflow-hidden bg-navy py-20 text-white sm:py-24">
+    <section
+      data-nav-section="/contact"
+      className="relative overflow-hidden bg-navy py-20 text-white sm:py-24"
+    >
       <div className="bg-engineering-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
         className="pointer-events-none absolute -bottom-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-magenta/20 blur-[110px]"

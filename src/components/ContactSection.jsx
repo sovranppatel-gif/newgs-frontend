@@ -6,7 +6,11 @@ import ContactForm from "./ContactForm";
 
 export default function ContactSection({ defaultService = "", defaultEngagement = "" }) {
   return (
-    <section id="enquiry-form" className="bg-offwhite py-20 sm:py-24">
+    <section
+      id="enquiry-form"
+      data-nav-section="/contact"
+      className="bg-offwhite py-20 sm:py-24"
+    >
       <Container>
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Left Column Info */}

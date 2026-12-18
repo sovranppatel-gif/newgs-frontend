@@ -252,6 +252,7 @@ export default function OurTeamSection() {
   return (
     <section
       id="our-team"
+      data-nav-section="/#our-team"
       aria-labelledby="our-team-heading"
       className="scroll-mt-20 border-b border-line bg-white py-20 sm:py-24"
     >

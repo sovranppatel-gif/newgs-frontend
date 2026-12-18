@@ -8,7 +8,10 @@ export default function TestimonialsSection({ bgClass = "bg-white" }) {
   const hasVerifiedTestimonials = Array.isArray(testimonials) && testimonials.length > 0;
 
   return (
-    <section className={`border-y border-line ${bgClass} py-20 sm:py-24`}>
+    <section
+      data-nav-section="/about"
+      className={`border-y border-line ${bgClass} py-20 sm:py-24`}
+    >
       <Container>
         <SectionHeading
           eyebrow="Client Feedback"

@@ -145,7 +145,7 @@ export default async function ProjectDetailPage({ params }) {
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 800px"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   </div>
                 ) : (

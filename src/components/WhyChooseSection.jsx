@@ -8,7 +8,10 @@ import IconResolver from "./IconResolver";
 
 export default function WhyChooseSection() {
   return (
-    <section className="relative overflow-hidden border-y border-navy-border bg-navy py-20 text-white sm:py-24">
+    <section
+      data-nav-section="/portfolio"
+      className="relative overflow-hidden border-y border-navy-border bg-navy py-20 text-white sm:py-24"
+    >
       <div
         className="bg-engineering-grid pointer-events-none absolute inset-0"
         aria-hidden="true"
