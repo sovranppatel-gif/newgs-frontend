@@ -26,7 +26,7 @@ export const teamMembers = [
     department: "Leadership",
     shortBio:
       "Founder and Director of Grow Skills Tech Pvt. Ltd., guiding the company's focus across software development, scalable technology solutions, business growth, and engineering team development.",
-    image: null, // Configurable: e.g. "/images/team/sovran-singh-patel.webp"
+    image: "/images/team/sovran-singh-patel.jpg",
     linkedIn: "",
     displayOrder: 1,
     featured: true,
@@ -41,7 +41,7 @@ export const teamMembers = [
     department: "Leadership",
     shortBio:
       "Director & Co-Founder at Grow Skills Tech Pvt. Ltd. Additional biographical details will be updated upon final confirmation.",
-    image: null, // Configurable: e.g. "/images/team/shivam-dixit.webp"
+    image: "/images/team/shivam-dixit.jpg",
     linkedIn: "",
     displayOrder: 2,
     featured: true,

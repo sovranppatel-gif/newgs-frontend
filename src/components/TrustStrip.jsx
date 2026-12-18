@@ -1,5 +1,6 @@
 import { trustStripTechnologies } from "@/data/technologies";
 import Container from "./Container";
+import TechIcon from "./TechIcon";
 
 export default function TrustStrip() {
   return (
@@ -22,12 +23,9 @@ export default function TrustStrip() {
             {trustStripTechnologies.map((tech) => (
               <div
                 key={tech.name}
-                className="inline-flex items-center gap-2 rounded-[3px] border border-line bg-white px-3.5 py-2 text-xs font-semibold text-navy shadow-2xs sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-[3px] border border-line bg-white px-3.5 py-2 text-xs font-semibold text-navy shadow-2xs transition-colors hover:border-navy/25 sm:text-sm"
               >
-                <span
-                  className="h-2 w-2 rounded-full bg-navy/40"
-                  aria-hidden="true"
-                />
+                <TechIcon name={tech.name} className="h-4 w-4" />
                 <span>{tech.name}</span>
               </div>
             ))}
