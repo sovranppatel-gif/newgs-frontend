@@ -7,29 +7,54 @@ export const ownershipCategories = [
 
 export const projects = [
   {
-    id: "billzymall",
-    slug: "billzymall",
-    name: "BillzyMall",
-    category: "Digital Product / eCommerce / Business Platform",
-    ownershipType: "In-house Products",
+    id: "shivora-jewel",
+    slug: "shivora-jewel",
+    name: "Shivora Jewel",
+    category: "eCommerce / Luxury Jewellery Storefront",
+    ownershipType: "Client Projects",
     description:
-      "A digital commerce and business platform built to support structured product discovery, online storefront workflows, and digital business operations.",
+      "An online jewellery e-commerce storefront featuring curated collections across earrings, necklaces, rings, and bracelets with seamless product discovery and shopping bag flows.",
     fullDescription:
-      "BillzyMall is a digital commerce and business platform project associated with our engineering portfolio. While detailed public product specifications and live screenshots are pending verification in our asset repository, the platform is structured around digital storefront operations, catalog organization, and customer-facing commerce workflows.",
-    websiteUrl: "https://billzymall.com/",
-    thumbnail: null,
+      "Shivora Jewel (ShivOra Jewellery) is a direct-to-consumer jewellery e-commerce platform presenting curated collections, new arrivals, and best-selling pieces across earrings, necklaces, rings, and bracelets. The storefront is designed for clear visual merchandising, category-based discovery, and smooth online shopping workflows.",
+    websiteUrl: "https://www.shivorajewel.com/",
+    thumbnail: "/images/portfolio/shivora-jewel.jpg",
     gallery: [],
     technologies: null,
     featured: true,
     published: true,
-    projectStatus: "External URL Provided — Visual Screenshot Pending",
+    projectStatus: "Live Website Verified",
     highlights: [
-      "Digital product and storefront architecture",
-      "Structured business and catalog workflow support",
-      "Designed for online commerce accessibility",
+      "Category-driven product browsing across earrings, necklaces, rings, and bracelets",
+      "Curated New Arrivals, Best Sellers, and promotional storefront sections",
+      "Direct online shopping bag and customer enquiry experience",
     ],
     verificationNote:
-      "Live domain timed out during automated verification; technical stack details and verified product screenshots are marked pending until provided.",
+      "Storefront structure, product categories, and approved homepage preview verified from https://www.shivorajewel.com/.",
+  },
+  {
+    id: "sp-computers",
+    slug: "sp-computers",
+    name: "SP Computers",
+    category: "Corporate Website / IT Infrastructure & ELV Solutions",
+    ownershipType: "Client Projects",
+    description:
+      "A corporate business platform for S P Computers in Dahod, Gujarat — presenting IT infrastructure, enterprise networking, ELV security systems, and support services.",
+    fullDescription:
+      "SP Computers (S P Computers, Dahod, Gujarat) is a corporate web presence built to showcase IT infrastructure consulting, enterprise wired and wireless networking, Extra Low Voltage (ELV) security setups, hardware solutions, and ongoing maintenance services for commercial and institutional clients.",
+    websiteUrl: "https://www.spcomputersdhd.co.in/",
+    thumbnail: "/images/portfolio/sp-computers.jpg",
+    gallery: [],
+    technologies: null,
+    featured: true,
+    published: true,
+    projectStatus: "Live Website Verified",
+    highlights: [
+      "Structured presentation of IT infrastructure, networking, and ELV security services",
+      "Dedicated sections for company overview, projects, products, and client enquiries",
+      "Clear service positioning for commercial and regional enterprise visitors",
+    ],
+    verificationNote:
+      "Company profile, service offerings, and approved homepage preview verified from https://www.spcomputersdhd.co.in/.",
   },
   {
     id: "viklang-sewa-sansthan",
@@ -60,25 +85,26 @@ export const projects = [
     id: "futureforge",
     slug: "futureforge",
     name: "FutureForge",
-    category: "Digital Platform / Technology Project",
+    category: "Digital Platform / Youth & Skill Initiative",
     ownershipType: "Client Projects",
     description:
-      "A digital technology platform initiative positioned for modern web workflows and scalable digital product delivery.",
+      "A multilingual digital platform empowering youth through education, skill development, employment opportunities, women empowerment, and rural development initiatives.",
     fullDescription:
-      "FutureForge is a technology-oriented digital platform project connected with our engineering work. Detailed feature documentation, verified architecture stack, and production screenshots are reserved for completion once the active deployment environment replaces the domain's current landing redirect.",
+      "FutureForge (an initiative founded by Hariom Varma) is a digital platform built to support youth and community empowerment across Education, Employment, Skill Development, Women Empowerment, and Rural Development. The web platform provides bilingual (English and Hindi) access, quick student registration, an employment portal, and structured information on government schemes and initiatives.",
     websiteUrl: "https://futureforge.org/",
-    thumbnail: null,
+    thumbnail: "/images/portfolio/futureforge.jpg",
     gallery: [],
     technologies: null,
     featured: true,
     published: true,
-    projectStatus: "Domain Active (Landing Redirect) — Details Pending",
+    projectStatus: "Client Project — Platform Preview Added",
     highlights: [
-      "Digital platform initiative with dedicated domain presence",
-      "Structured for future-ready web platform expansion",
+      "Bilingual interface supporting English and Hindi audiences",
+      "Dedicated portals for student registration, employment, and skill development",
+      "Structured sections for women empowerment, rural development, and govt schemes",
     ],
     verificationNote:
-      "Inspected https://futureforge.org/ (currently redirects to /lander). No unverified feature claims or screenshots have been added.",
+      "Approved homepage preview added showing Education, Employment, Skill Development, Women Empowerment, Rural Development, and Student Registration workflows.",
   },
   {
     id: "maaadagency",

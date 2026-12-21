@@ -8,7 +8,7 @@ import FinalCTASection from "@/components/FinalCTASection";
 export const metadata = buildPageMetadata({
   title: "Our Work & Portfolio | Selected Digital Products & Projects",
   description:
-    "Explore selected digital products and software projects including BillzyMall, Viklang Sewa Sansthan, FutureForge, Maaadagency, PrivateNoukri, and SugarFlow ERP.",
+    "Explore selected digital products and software projects including Shivora Jewel, SP Computers, Viklang Sewa Sansthan, FutureForge, Maaadagency, PrivateNoukri, and SugarFlow ERP.",
   path: "/portfolio",
 });
 
