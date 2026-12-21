@@ -143,38 +143,6 @@ export const teamMembers = [
     verified: true,
     isSample: false,
   },
-  {
-    id: "full-stack-developer",
-    name: "Demo Member 04",
-    designation: "Full Stack Developer",
-    department: "Technology Team",
-    shortBio:
-      "Sample engineering profile building end-to-end web platforms, REST APIs, and database-backed business applications. Replace with verified profile details.",
-    image: null,
-    linkedIn: "",
-    displayOrder: 9,
-    featured: false,
-    active: true,
-    verified: false,
-    isSample: true,
-    sampleLabel: "Sample Profile",
-  },
-  {
-    id: "frontend-developer",
-    name: "Demo Member 05",
-    designation: "Frontend Developer",
-    department: "Technology Team",
-    shortBio:
-      "Sample engineering profile crafting responsive React and Next.js interfaces, accessible UI systems, and smooth user interactions. Replace with verified profile details.",
-    image: null,
-    linkedIn: "",
-    displayOrder: 10,
-    featured: false,
-    active: true,
-    verified: false,
-    isSample: true,
-    sampleLabel: "Sample Profile",
-  },
 
   // INACTIVE SUGGESTED POSITIONS (Hidden until verified and activated)
   {
