@@ -5,6 +5,7 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: "/master-admin",
     },
     sitemap: `${siteConfig.siteUrl}/sitemap.xml`,
   };

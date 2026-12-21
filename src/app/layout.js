@@ -1,9 +1,9 @@
+import { Suspense } from "react";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
 import { getOrganizationSchema } from "@/lib/seo";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import SiteChrome from "@/components/SiteChrome";
 import StructuredData from "@/components/StructuredData";
 import { MotionProvider } from "@/components/MotionPrimitives";
 
@@ -84,11 +84,9 @@ export default function RootLayout({ children }) {
           Skip to main content
         </a>
         <MotionProvider>
-          <Header />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
+          <Suspense fallback={<div className="min-h-screen bg-offwhite" />}>
+            <SiteChrome>{children}</SiteChrome>
+          </Suspense>
         </MotionProvider>
       </body>
     </html>

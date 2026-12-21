@@ -1,22 +1,61 @@
-import { siteConfig } from "@/data/site";
+import { getApiBaseUrl } from "./adminApi";
 
-/**
- * Contact & Discovery Call Enquiry API Service Abstraction.
- *
- * Backend API integration is intentionally deferred to a separately approved phase.
- * Configure NEXT_PUBLIC_ENQUIRY_API_URL in .env.local when the backend endpoint is ready.
- * This service never fakes a successful submission or calls an invented endpoint.
- */
+const ALLOWED_EXTENSIONS = new Set([".pdf", ".doc", ".docx", ".txt"]);
+const MAX_CLIENT_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+
+export function validateAttachmentClient(file) {
+  if (!file) return { valid: true };
+  const name = String(file.name || "");
+  const dotIdx = name.lastIndexOf(".");
+  const ext = dotIdx >= 0 ? name.slice(dotIdx).toLowerCase() : "";
+
+  if (!ALLOWED_EXTENSIONS.has(ext)) {
+    return {
+      valid: false,
+      message:
+        "Unsupported file format. Please attach a PDF, DOC, DOCX, or TXT document.",
+    };
+  }
+
+  if (file.size > MAX_CLIENT_ATTACHMENT_BYTES) {
+    return {
+      valid: false,
+      message: "Attachment exceeds the 10 MB size limit.",
+    };
+  }
+
+  return { valid: true };
+}
+
+export function resolveEnquiryEndpoint() {
+  const explicit = (process.env.NEXT_PUBLIC_ENQUIRY_API_URL || "").trim();
+  if (explicit) return explicit;
+
+  const baseUrl = getApiBaseUrl();
+  return `${baseUrl}/api/enquiries`;
+}
+
 export async function submitEnquiry(payload) {
-  const endpoint = process.env.NEXT_PUBLIC_ENQUIRY_API_URL;
+  const endpoint = resolveEnquiryEndpoint();
 
   if (!endpoint) {
     return {
       ok: false,
-      code: "BACKEND_NOT_CONFIGURED",
+      code: "API_NOT_CONFIGURED",
       message:
-        "Online enquiry submission is currently awaiting backend endpoint configuration. Your form details were validated—please send them directly to our verified email below.",
+        "Project enquiry backend API is not configured for this environment yet. Set NEXT_PUBLIC_API_BASE_URL to connect POST /api/enquiries.",
     };
+  }
+
+  if (payload?.attachment) {
+    const fileCheck = validateAttachmentClient(payload.attachment);
+    if (!fileCheck.valid) {
+      return {
+        ok: false,
+        code: "INVALID_ATTACHMENT",
+        message: fileCheck.message,
+      };
+    }
   }
 
   try {
@@ -38,59 +77,34 @@ export async function submitEnquiry(payload) {
       },
     });
 
-    if (!response.ok) {
-      let serverMessage = "Unable to submit your enquiry right now. Please try again or email us directly.";
-      try {
-        const errData = await response.json();
-        if (errData?.message) serverMessage = errData.message;
-      } catch {
-        // Keep fallback message when response body is non-JSON
-      }
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || !data?.ok || !data?.referenceId) {
       return {
         ok: false,
-        code: "API_ERROR",
-        message: serverMessage,
+        code: data?.code || "API_ERROR",
+        message:
+          data?.message ||
+          "Unable to save your enquiry right now. Please verify your details or try again shortly.",
+        errors: data?.errors || [],
       };
     }
 
-    const data = await response.json().catch(() => ({}));
     return {
       ok: true,
-      code: "SUBMITTED",
+      code: data.code || "ENQUIRY_CREATED",
+      referenceId: data.referenceId,
+      enquiryId: data.enquiryId || null,
       message:
-        data?.message ||
-        "Thank you. Your project enquiry has been received by Grow Skills Tech Pvt. Ltd.",
+        data.message ||
+        `Thank you. Your project enquiry has been saved with reference ID ${data.referenceId}.`,
     };
   } catch {
     return {
       ok: false,
       code: "NETWORK_ERROR",
       message:
-        "A network error prevented your enquiry from being delivered. Please check your connection or reach us directly via email.",
+        "Unable to reach the enquiry server. Please check your connection or verify the backend service is running.",
     };
   }
-}
-
-export function buildMailtoEnquiryHref(values) {
-  const subject = encodeURIComponent(
-    `Project Enquiry: ${values.serviceRequired || "Software Engineering"} — ${values.companyName || values.fullName}`
-  );
-  const lines = [
-    `Full Name: ${values.fullName || ""}`,
-    `Business Email: ${values.businessEmail || ""}`,
-    `Company Name: ${values.companyName || ""}`,
-    `Country: ${values.country || ""}`,
-    `Phone: ${values.phone || ""}`,
-    `Service Required: ${values.serviceRequired || ""}`,
-    `Project Type: ${values.projectType || ""}`,
-    `Estimated Budget: ${values.estimatedBudget || ""}`,
-    `Expected Start Date: ${values.expectedStartDate || "Flexible"}`,
-    `Preferred Communication: ${values.preferredCommunication || ""}`,
-    "",
-    "Project Description:",
-    values.projectDescription || "",
-  ];
-  return `mailto:${siteConfig.contact.email}?subject=${subject}&body=${encodeURIComponent(
-    lines.join("\n")
-  )}`;
 }

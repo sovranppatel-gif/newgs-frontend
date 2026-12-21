@@ -5,6 +5,15 @@
   "buildCommand": "npm run build",
   "headers": [
     {
+      "source": "/master-admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
